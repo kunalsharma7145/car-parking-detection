@@ -62,4 +62,4 @@ Project submitted to Cogent Infotech
 2. In Render, choose **New → Blueprint**, connect `kunalsharma7145/car-parking-detection`, and select the branch containing `render.yaml`.
 3. Review the service plan and deploy. The blueprint configures Streamlit to listen on Render's assigned port and uses the health endpoint at `/_stcore/health`.
 
-The blueprint selects Render's 1 CPU / 2 GB plan because loading the YOLO model and running CPU inference needs more memory than Render's free instance typically provides. This is a paid plan; select a different plan in `render.yaml` if needed.
+The blueprint selects Render's free plan. Free instances have limited memory and may run out of memory while loading the YOLO model or processing video; select a larger plan in `render.yaml` if that happens.
