@@ -62,6 +62,10 @@ os.makedirs(slot_dir, exist_ok=True)
 # Get slot file name based on selected video
 if not use_upload:
     video_path = video_options[selected_video_label]
+    if not os.path.exists(video_path):
+        repository_video_path = os.path.basename(video_path)
+        if os.path.exists(repository_video_path):
+            video_path = repository_video_path
     video_name = os.path.splitext(os.path.basename(video_path))[0]
     slot_file = os.path.join(slot_dir, f"parking_slots_{video_name}.npy")
 else:

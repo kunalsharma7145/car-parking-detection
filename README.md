@@ -55,3 +55,11 @@ Make sure sample videos (easy1.mp4, easy2.mp4, etc.) are placed in the videos/
 Kunal Sharma
 [Teerthanker Mahaveer University]
 Project submitted to Cogent Infotech
+
+## Deploy on Render
+
+1. Push `render.yaml` and the application changes to the GitHub repository. Make sure `yolov8m.pt`, the parking-slot files, and the sample videos are committed too. The app supports sample videos either in `videos/` or in the repository root.
+2. In Render, choose **New → Blueprint**, connect `kunalsharma7145/car-parking-detection`, and select the branch containing `render.yaml`.
+3. Review the service plan and deploy. The blueprint configures Streamlit to listen on Render's assigned port and uses the health endpoint at `/_stcore/health`.
+
+The blueprint selects Render's 1 CPU / 2 GB plan because loading the YOLO model and running CPU inference needs more memory than Render's free instance typically provides. This is a paid plan; select a different plan in `render.yaml` if needed.
