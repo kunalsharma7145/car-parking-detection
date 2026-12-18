@@ -16,7 +16,7 @@ This project uses YOLOv8 object detection to monitor and analyze the occupancy
 ├── mark_slots.py       # OpenCV tool to define and save parking slots manually
 ├── parking_slots/      # Directory to store saved slot definitions
 ├── videos/             # Predefined video files (easy1.mp4, easy2.mp4, etc.)
-└── yolov8m.pt          # YOLOv8 model weights (auto-downloaded if available)
+└── yolov8m.pt          # Original medium-model weights; not used by the Render free-tier app
 
 ⚙️ Requirements
 
@@ -46,7 +46,7 @@ The app will use the corresponding saved slots or ask you to draw them if not fo
 Live status of total, vacant, and occupied slots will be displayed side-by-side with the video.
 📦 Model Weights
 
-Ensure the YOLOv8 weights file (yolov8m.pt) is in the working directory. It should automatically download when the model is loaded, but if there’s a connection issue, you can manually download it from: https://github.com/ultralytics/assets/releases/
+The app uses the smaller YOLOv8n model to keep CPU and memory use manageable on Render's free plan. Ultralytics downloads `yolov8n.pt` automatically the first time detection starts.
 📷 Sample Videos(make sure all videos are in 1 folder )
 
 Make sure sample videos (easy1.mp4, easy2.mp4, etc.) are placed in the videos/ directory. You can add more videos and draw slot files for each.
@@ -58,7 +58,7 @@ Project submitted to Cogent Infotech
 
 ## Deploy on Render
 
-1. Push `render.yaml` and the application changes to the GitHub repository. Make sure `yolov8m.pt`, the parking-slot files, and the sample videos are committed too. The app supports sample videos either in `videos/` or in the repository root.
+1. Push `render.yaml` and the application changes to the GitHub repository. Make sure the parking-slot files and sample videos are committed too. The app supports sample videos either in `videos/` or in the repository root.
 2. In Render, choose **New → Blueprint**, connect `kunalsharma7145/car-parking-detection`, and select the branch containing `render.yaml`.
 3. Review the service plan and deploy. The blueprint configures Streamlit to listen on Render's assigned port and uses the health endpoint at `/_stcore/health`.
 
